@@ -1,0 +1,5427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Chitkara University - Campus Lost & Found
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="dashboard-header">
+
+        <div class="university-header">
+
+            <img
+                src="chitkara-logo.png"
+                class="chitkara-logo"
+                alt="Chitkara University"
+            >
+
+        </div>
+
+
+        <div class="student-area">
+
+            <span id="studentEmail">
+                student@chitkara.edu.in
+            </span>
+
+            <button id="logoutButton">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         DASHBOARD LAYOUT
+    ====================================== -->
+
+    <div class="dashboard-layout">
+
+
+        <!-- =================================
+             SIDEBAR
+        ================================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="sidebar-title">
+
+                <span>
+                    CAMPUS PORTAL
+                </span>
+
+            </div>
+
+
+            <nav class="sidebar-navigation">
+
+
+                <!-- HOME -->
+
+                <button
+                    class="sidebar-button active"
+                    data-section="home"
+                    id="homeButton"
+                >
+
+                    <span class="sidebar-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        Home
+                    </span>
+
+                </button>
+
+
+
+                <!-- LOST -->
+
+                <button
+                    class="sidebar-button"
+                    data-section="lost"
+                    id="lostButton"
+                >
+
+                    <span class="sidebar-icon">
+                        🔴
+                    </span>
+
+                    <span>
+                        Lost Item Registration
+                    </span>
+
+                </button>
+
+
+
+                <!-- FOUND -->
+
+                <button
+                    class="sidebar-button"
+                    data-section="found"
+                    id="foundButton"
+                >
+
+                    <span class="sidebar-icon">
+                        🟢
+                    </span>
+
+                    <span>
+                        Found Item Registration
+                    </span>
+
+                </button>
+
+
+
+                <!-- REPORTS -->
+
+                <button
+                    class="sidebar-button"
+                    data-section="reports"
+                    id="reportsButton"
+                >
+
+                    <span class="sidebar-icon">
+                        📋
+                    </span>
+
+                    <span>
+                        My Reports
+                    </span>
+
+                </button>
+
+
+
+                <!-- MATCHES -->
+
+                <button
+                    class="sidebar-button"
+                    data-section="matches"
+                    id="matchesButton"
+                >
+
+                    <span class="sidebar-icon">
+                        🔍
+                    </span>
+
+                    <span>
+                        Possible Matches
+                    </span>
+
+                </button>
+
+
+
+                <!-- FOUND & RETURNED -->
+
+                <button
+                    class="sidebar-button"
+                    data-section="returned"
+                    id="returnedButton"
+                >
+
+                    <span class="sidebar-icon">
+                        📊
+                    </span>
+
+                    <span>
+                        Found & Returned
+                    </span>
+
+                </button>
+
+
+
+                <!-- ZONE -->
+
+                <button
+                    class="sidebar-button"
+                    data-section="zones"
+                    id="zonesButton"
+                >
+
+                    <span class="sidebar-icon">
+                        📍
+                    </span>
+
+                    <span>
+                        Zone Analysis
+                    </span>
+
+                </button>
+
+
+            </nav>
+
+
+
+            <!-- SIDEBAR BOTTOM -->
+
+            <div class="sidebar-bottom">
+
+
+                <div class="sidebar-help">
+
+                    <strong>
+                        Need Help?
+                    </strong>
+
+                    <p>
+                        Report your lost or found
+                        item to help connect
+                        students.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="sidebar-logout"
+                    id="sidebarLogout"
+                >
+
+                    🚪 Logout
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
+        <main class="dashboard-main">
+
+
+
+            <!-- =================================
+                 HOME
+            ================================== -->
+
+            <section
+                id="homeSection"
+                class="content-section active-section"
+            >
+
+
+                <section class="welcome-section">
+
+                    <p class="portal-title">
+                        STUDENT PORTAL
+                    </p>
+
+                    <h1>
+                        Campus Lost &amp; Found
+                    </h1>
+
+                    <p>
+                        Find what you lost.
+                        Help return what you found.
+                    </p>
+
+                </section>
+
+
+
+                <!-- STATISTICS -->
+
+                <section class="statistics-grid">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon lost-icon">
+                            🔴
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Lost / Not Found
+                            </p>
+
+                            <h2 id="lostCount">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon found-icon">
+                            🟢
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Found Items
+                            </p>
+
+                            <h2 id="foundCount">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon match-icon">
+                            🎯
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Possible Matches
+                            </p>
+
+                            <h2 id="matchCount">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon returned-icon">
+                            ✅
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Returned
+                            </p>
+
+                            <h2 id="returnedCount">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- RECENT REPORTS -->
+
+                <section class="dashboard-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                🕒 Recent Reports
+                            </h2>
+
+                            <p class="section-description">
+                                Latest lost and found reports
+                                submitted on campus.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="viewAllReports"
+                            class="small-action-button"
+                        >
+
+                            View All
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="recentReports">
+
+                        <p class="empty-message">
+                            No recent reports.
+                        </p>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- STATUS GRAPH -->
+
+                <section class="dashboard-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                📊 Item Status Overview
+                            </h2>
+
+                            <p class="section-description">
+                                Current status of campus
+                                lost and found reports.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+
+                        <div class="chart-row">
+
+                            <div class="chart-label">
+                                Lost / Not Found
+                            </div>
+
+                            <div class="chart-track">
+
+                                <div
+                                    id="lostBar"
+                                    class="chart-bar lost-bar"
+                                ></div>
+
+                            </div>
+
+                            <span id="lostChartValue">
+                                0
+                            </span>
+
+                        </div>
+
+
+                        <div class="chart-row">
+
+                            <div class="chart-label">
+                                Found
+                            </div>
+
+                            <div class="chart-track">
+
+                                <div
+                                    id="foundBar"
+                                    class="chart-bar found-bar"
+                                ></div>
+
+                            </div>
+
+                            <span id="foundChartValue">
+                                0
+                            </span>
+
+                        </div>
+
+
+                        <div class="chart-row">
+
+                            <div class="chart-label">
+                                Possible Match
+                            </div>
+
+                            <div class="chart-track">
+
+                                <div
+                                    id="matchBar"
+                                    class="chart-bar match-bar"
+                                ></div>
+
+                            </div>
+
+                            <span id="matchChartValue">
+                                0
+                            </span>
+
+                        </div>
+
+
+                        <div class="chart-row">
+
+                            <div class="chart-label">
+                                Returned
+                            </div>
+
+                            <div class="chart-track">
+
+                                <div
+                                    id="returnedBar"
+                                    class="chart-bar returned-bar"
+                                ></div>
+
+                            </div>
+
+                            <span id="returnedChartValue">
+                                0
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- HOW IT WORKS -->
+
+                <section class="dashboard-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                🔄 How It Works
+                            </h2>
+
+                            <p class="section-description">
+                                Simple process to recover
+                                lost items on campus.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="how-it-works">
+
+
+                        <div class="process-step">
+
+                            <div class="process-number">
+                                1
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Report
+                                </h3>
+
+                                <p>
+                                    Register a lost or found
+                                    item.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-arrow">
+                            →
+                        </div>
+
+
+                        <div class="process-step">
+
+                            <div class="process-number">
+                                2
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Compare
+                                </h3>
+
+                                <p>
+                                    The system compares
+                                    item details.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-arrow">
+                            →
+                        </div>
+
+
+                        <div class="process-step">
+
+                            <div class="process-number">
+                                3
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Match
+                                </h3>
+
+                                <p>
+                                    Possible matching reports
+                                    are identified.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-arrow">
+                            →
+                        </div>
+
+
+                        <div class="process-step">
+
+                            <div class="process-number">
+                                4
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Return
+                                </h3>
+
+                                <p>
+                                    The item can be returned
+                                    to its owner.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- REPORT CHOICE -->
+
+                <section class="report-choice-section">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                📝 What do you want to report?
+                            </h2>
+
+                            <p class="section-description">
+                                Choose whether you lost or
+                                found an item.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-choice-grid">
+
+
+                        <div class="report-choice-card lost-choice">
+
+                            <div class="choice-icon">
+                                🔴
+                            </div>
+
+                            <h3>
+                                I Lost Something
+                            </h3>
+
+                            <p>
+                                Report an item that you
+                                lost somewhere on campus.
+                            </p>
+
+                            <button
+                                id="openLostForm"
+                                class="choice-button lost-choice-button"
+                            >
+                                REPORT LOST ITEM
+                            </button>
+
+                        </div>
+
+
+                        <div class="report-choice-card found-choice">
+
+                            <div class="choice-icon">
+                                🟢
+                            </div>
+
+                            <h3>
+                                I Found Something
+                            </h3>
+
+                            <p>
+                                Help another student by
+                                reporting an item you found.
+                            </p>
+
+                            <button
+                                id="openFoundForm"
+                                class="choice-button found-choice-button"
+                            >
+                                REPORT FOUND ITEM
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 LOST ITEM
+            ================================== -->
+
+            <section
+                id="lostSection"
+                class="content-section"
+            >
+
+
+                <section class="dashboard-card">
+
+
+                    <p class="form-type-label">
+                        LOST ITEM REGISTRATION
+                    </p>
+
+                    <h2>
+                        🔴 Report a Lost Item
+                    </h2>
+
+                    <p class="section-description">
+                        Tell us about the item you lost
+                        on campus.
+                    </p>
+
+
+                    <form
+                        id="lostItemForm"
+                        class="separate-report-form"
+                    >
+
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Category
+                                </label>
+
+                                <select
+                                    id="lostCategory"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select category
+                                    </option>
+
+                                    <option value="Mobile Phone">
+                                        Mobile Phone
+                                    </option>
+
+                                    <option value="Laptop">
+                                        Laptop
+                                    </option>
+
+                                    <option value="Wallet">
+                                        Wallet
+                                    </option>
+
+                                    <option value="ID Card">
+                                        ID Card
+                                    </option>
+
+                                    <option value="Keys">
+                                        Keys
+                                    </option>
+
+                                    <option value="Bag">
+                                        Bag
+                                    </option>
+
+                                    <option value="Earphones">
+                                        Earphones
+                                    </option>
+
+                                    <option value="Books">
+                                        Books
+                                    </option>
+
+                                    <option value="Water Bottle">
+                                        Water Bottle
+                                    </option>
+
+                                    <option value="Watch">
+                                        Watch
+                                    </option>
+
+                                    <option value="Accessories">
+                                        Accessories
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Color
+                                </label>
+
+                                <select
+                                    id="lostColor"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select color
+                                    </option>
+
+                                    <option value="Black">
+                                        Black
+                                    </option>
+
+                                    <option value="White">
+                                        White
+                                    </option>
+
+                                    <option value="Blue">
+                                        Blue
+                                    </option>
+
+                                    <option value="Red">
+                                        Red
+                                    </option>
+
+                                    <option value="Green">
+                                        Green
+                                    </option>
+
+                                    <option value="Yellow">
+                                        Yellow
+                                    </option>
+
+                                    <option value="Grey">
+                                        Grey
+                                    </option>
+
+                                    <option value="Brown">
+                                        Brown
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Campus Zone
+                                </label>
+
+                                <select
+                                    id="lostZone"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select campus zone
+                                    </option>
+
+                                    <option value="library">
+                                        Library
+                                    </option>
+
+                                    <option value="canteen">
+                                        Cafeteria / Food Court
+                                    </option>
+
+                                    <option value="academic">
+                                        Academic Block
+                                    </option>
+
+                                    <option value="hostel">
+                                        Hostel
+                                    </option>
+
+                                    <option value="auditorium">
+                                        Auditorium
+                                    </option>
+
+                                    <option value="parking">
+                                        Parking
+                                    </option>
+
+                                    <option value="sports">
+                                        Sports Complex
+                                    </option>
+
+                                    <option value="admin">
+                                        Administration
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Date Lost
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="lostDate"
+                                    required
+                                >
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                📷 Item Photo
+                            </label>
+
+                            <div class="photo-upload-box">
+
+                                <input
+                                    type="file"
+                                    id="lostPhoto"
+                                    accept="image/jpeg,image/png,image/webp"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Description
+                            </label>
+
+                            <textarea
+                                id="lostDescription"
+                                rows="5"
+                                maxlength="300"
+                                placeholder="Describe the item, brand, model, marks, stickers, or other identifying details..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="submit-button lost-submit"
+                        >
+                            REGISTER LOST ITEM
+                        </button>
+
+
+                    </form>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 FOUND ITEM
+            ================================== -->
+
+            <section
+                id="foundSection"
+                class="content-section"
+            >
+
+
+                <section class="dashboard-card">
+
+
+                    <p class="form-type-label found-label">
+                        FOUND ITEM REGISTRATION
+                    </p>
+
+                    <h2>
+                        🟢 Report a Found Item
+                    </h2>
+
+                    <p class="section-description">
+                        Help another student by reporting
+                        an item you found.
+                    </p>
+
+
+                    <form
+                        id="foundItemForm"
+                        class="separate-report-form"
+                    >
+
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Category
+                                </label>
+
+                                <select
+                                    id="foundCategory"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select category
+                                    </option>
+
+                                    <option value="Mobile Phone">
+                                        Mobile Phone
+                                    </option>
+
+                                    <option value="Laptop">
+                                        Laptop
+                                    </option>
+
+                                    <option value="Wallet">
+                                        Wallet
+                                    </option>
+
+                                    <option value="ID Card">
+                                        ID Card
+                                    </option>
+
+                                    <option value="Keys">
+                                        Keys
+                                    </option>
+
+                                    <option value="Bag">
+                                        Bag
+                                    </option>
+
+                                    <option value="Earphones">
+                                        Earphones
+                                    </option>
+
+                                    <option value="Books">
+                                        Books
+                                    </option>
+
+                                    <option value="Water Bottle">
+                                        Water Bottle
+                                    </option>
+
+                                    <option value="Watch">
+                                        Watch
+                                    </option>
+
+                                    <option value="Accessories">
+                                        Accessories
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Color
+                                </label>
+
+                                <select
+                                    id="foundColor"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select color
+                                    </option>
+
+                                    <option value="Black">
+                                        Black
+                                    </option>
+
+                                    <option value="White">
+                                        White
+                                    </option>
+
+                                    <option value="Blue">
+                                        Blue
+                                    </option>
+
+                                    <option value="Red">
+                                        Red
+                                    </option>
+
+                                    <option value="Green">
+                                        Green
+                                    </option>
+
+                                    <option value="Yellow">
+                                        Yellow
+                                    </option>
+
+                                    <option value="Grey">
+                                        Grey
+                                    </option>
+
+                                    <option value="Brown">
+                                        Brown
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Campus Zone
+                                </label>
+
+                                <select
+                                    id="foundZone"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select campus zone
+                                    </option>
+
+                                    <option value="library">
+                                        Library
+                                    </option>
+
+                                    <option value="canteen">
+                                        Cafeteria / Food Court
+                                    </option>
+
+                                    <option value="academic">
+                                        Academic Block
+                                    </option>
+
+                                    <option value="hostel">
+                                        Hostel
+                                    </option>
+
+                                    <option value="auditorium">
+                                        Auditorium
+                                    </option>
+
+                                    <option value="parking">
+                                        Parking
+                                    </option>
+
+                                    <option value="sports">
+                                        Sports Complex
+                                    </option>
+
+                                    <option value="admin">
+                                        Administration
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Date Found
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="foundDate"
+                                    required
+                                >
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                📷 Item Photo
+                            </label>
+
+                            <div class="photo-upload-box">
+
+                                <input
+                                    type="file"
+                                    id="foundPhoto"
+                                    accept="image/jpeg,image/png,image/webp"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Description
+                            </label>
+
+                            <textarea
+                                id="foundDescription"
+                                rows="5"
+                                maxlength="300"
+                                placeholder="Describe the item, brand, model, marks, stickers, or other identifying details..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="submit-button found-submit"
+                        >
+                            REGISTER FOUND ITEM
+                        </button>
+
+
+                    </form>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 MY REPORTS
+            ================================== -->
+
+            <section
+                id="reportsSection"
+                class="content-section"
+            >
+
+
+                <section class="dashboard-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                📋 My Reports
+                            </h2>
+
+                            <p class="section-description">
+                                Search and filter your
+                                submitted reports.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="clearReports"
+                            class="clear-button"
+                        >
+                            Clear Reports
+                        </button>
+
+                    </div>
+
+
+                    <div class="report-search-area">
+
+
+                        <div class="search-box">
+
+                            <label>
+                                🔎 Search Reports
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportSearch"
+                                placeholder="Search by item, description, color, location..."
+                            >
+
+                        </div>
+
+
+                        <div class="filter-box">
+
+                            <label>
+                                Type
+                            </label>
+
+                            <select id="reportTypeFilter">
+
+                                <option value="all">
+                                    All
+                                </option>
+
+                                <option value="lost">
+                                    Lost
+                                </option>
+
+                                <option value="found">
+                                    Found
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="filter-box">
+
+                            <label>
+                                Category
+                            </label>
+
+                            <select id="reportCategoryFilter">
+
+                                <option value="all">
+                                    All Categories
+                                </option>
+
+                                <option value="Mobile Phone">
+                                    Mobile Phone
+                                </option>
+
+                                <option value="Laptop">
+                                    Laptop
+                                </option>
+
+                                <option value="Wallet">
+                                    Wallet
+                                </option>
+
+                                <option value="ID Card">
+                                    ID Card
+                                </option>
+
+                                <option value="Keys">
+                                    Keys
+                                </option>
+
+                                <option value="Bag">
+                                    Bag
+                                </option>
+
+                                <option value="Earphones">
+                                    Earphones
+                                </option>
+
+                                <option value="Books">
+                                    Books
+                                </option>
+
+                                <option value="Water Bottle">
+                                    Water Bottle
+                                </option>
+
+                                <option value="Watch">
+                                    Watch
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="filter-box">
+
+                            <label>
+                                Status
+                            </label>
+
+                            <select id="reportStatusFilter">
+
+                                <option value="all">
+                                    All Status
+                                </option>
+
+                                <option value="open">
+                                    Open
+                                </option>
+
+                                <option value="matched">
+                                    Matched
+                                </option>
+
+                                <option value="returned">
+                                    Returned
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div id="reports">
+
+                        <p class="empty-message">
+                            No reports yet.
+                        </p>
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 POSSIBLE MATCHES
+            ================================== -->
+
+            <section
+                id="matchesSection"
+                class="content-section"
+            >
+
+
+                <section class="dashboard-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                🔍 Possible Matches
+                            </h2>
+
+                            <p class="section-description">
+                                Reports that may belong
+                                to the same item.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="algorithm-info">
+
+                        <div class="algorithm-title">
+                            🧠 Matching Algorithm
+                        </div>
+
+
+                        <div class="algorithm-weights">
+
+                            <span>
+                                Category
+                                <strong>30%</strong>
+                            </span>
+
+                            <span>
+                                Color
+                                <strong>20%</strong>
+                            </span>
+
+                            <span>
+                                Location
+                                <strong>25%</strong>
+                            </span>
+
+                            <span>
+                                Date
+                                <strong>15%</strong>
+                            </span>
+
+                            <span>
+                                Description
+                                <strong>10%</strong>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="matches">
+
+                        <p class="empty-message">
+                            No matches yet.
+                        </p>
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 FOUND & RETURNED
+            ================================== -->
+
+            <section
+                id="returnedSection"
+                class="content-section"
+            >
+
+
+                <!-- PAGE HEADER -->
+
+                <section class="welcome-section">
+
+                    <p class="portal-title">
+                        ITEM RECOVERY
+                    </p>
+
+                    <h1>
+                        Found &amp; Returned
+                    </h1>
+
+                    <p>
+                        Track found items and see how
+                        many have successfully been
+                        returned to their owners.
+                    </p>
+
+                </section>
+
+
+
+                <!-- RECOVERY STATISTICS -->
+
+                <section class="statistics-grid">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon found-icon">
+                            🟢
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Total Found
+                            </p>
+
+                            <h2 id="totalFoundItems">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon returned-icon">
+                            ✅
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Items Returned
+                            </p>
+
+                            <h2 id="totalReturnedItems">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon match-icon">
+                            🟡
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Awaiting Return
+                            </p>
+
+                            <h2 id="awaitingReturnItems">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon returned-icon">
+                            📈
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Return Rate
+                            </p>
+
+                            <h2 id="returnRate">
+                                0%
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- RETURN RATE GRAPH -->
+
+                <section class="dashboard-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                📊 Recovery Progress
+                            </h2>
+
+                            <p class="section-description">
+                                Percentage of found items
+                                successfully returned.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-row">
+
+                        <div class="chart-label">
+                            Return Progress
+                        </div>
+
+                        <div class="chart-track">
+
+                            <div
+                                id="returnProgressBar"
+                                class="chart-bar returned-bar"
+                                style="width:0%"
+                            ></div>
+
+                        </div>
+
+                        <span id="returnProgressValue">
+                            0%
+                        </span>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- FOUND ITEMS LIST -->
+
+                <section class="dashboard-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                📋 Found Items
+                            </h2>
+
+                            <p class="section-description">
+                                All found items reported
+                                on campus.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="foundReturnedList"
+                    >
+
+                        <p class="empty-message">
+                            No found items yet.
+                        </p>
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 ZONE ANALYSIS
+            ================================== -->
+
+            <section
+                id="zonesSection"
+                class="content-section"
+            >
+
+
+                <section class="dashboard-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                📍 Campus Zone Analysis
+                            </h2>
+
+                            <p class="section-description">
+                                Number of reports from
+                                each campus zone.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="zoneChart">
+
+                        <p class="empty-message">
+                            Zone data will appear after
+                            reports are submitted.
+                        </p>
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 THANK YOU
+            ================================== -->
+
+            <section
+                id="thankYouSection"
+                class="thank-you-section"
+                style="display:none;"
+            >
+
+
+                <div class="thank-you-icon">
+                    ✓
+                </div>
+
+
+                <p class="thank-you-label">
+                    REPORT REGISTERED
+                </p>
+
+
+                <h2 id="thankYouTitle">
+                    Thank You!
+                </h2>
+
+
+                <p id="thankYouMessage">
+                    Your report has been successfully
+                    registered.
+                </p>
+
+
+                <div class="report-id-box">
+
+                    <span>
+                        Your Report ID
+                    </span>
+
+                    <strong id="generatedReportId">
+                        LF-0000
+                    </strong>
+
+                </div>
+
+
+                <p class="matching-message">
+
+                    🔍 Your report will now be compared
+                    with other campus reports to find
+                    possible matches.
+
+                </p>
+
+
+                <button
+                    id="backToDashboard"
+                    class="back-dashboard-button"
+                >
+                    ← BACK TO HOME
+                </button>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        Chitkara University
+        •
+        Campus Lost &amp; Found
+        •
+        Phase 1 Student Project
+
+    </footer>
+
+
+
+    <script>
+/* =========================================
+   CHITKARA CAMPUS LOST & FOUND
+   COMPLETE DASHBOARD JAVASCRIPT
+========================================= */
+
+
+/* =========================================
+   LOCAL STORAGE
+========================================= */
+
+const STORAGE_KEY = "chitkaraLostFoundItems";
+
+
+function getItems() {
+
+    return JSON.parse(
+        localStorage.getItem(STORAGE_KEY)
+    ) || [];
+
+}
+
+
+function saveItems(items) {
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(items)
+    );
+
+}
+
+
+/* =========================================
+   CURRENT STUDENT
+========================================= */
+
+const currentStudent =
+    localStorage.getItem("studentEmail") ||
+    "student@chitkara.edu.in";
+
+
+const studentEmail =
+    document.getElementById(
+        "studentEmail"
+    );
+
+
+if (studentEmail) {
+
+    studentEmail.textContent =
+        currentStudent;
+
+}
+
+
+/* =========================================
+   DASHBOARD SECTIONS
+========================================= */
+
+const sections = {
+
+    home:
+        document.getElementById(
+            "homeSection"
+        ),
+
+    lost:
+        document.getElementById(
+            "lostSection"
+        ),
+
+    found:
+        document.getElementById(
+            "foundSection"
+        ),
+
+    reports:
+        document.getElementById(
+            "reportsSection"
+        ),
+
+    matches:
+        document.getElementById(
+            "matchesSection"
+        ),
+
+    returned:
+        document.getElementById(
+            "returnedSection"
+        ),
+
+    zones:
+        document.getElementById(
+            "zonesSection"
+        )
+
+};
+
+
+const thankYouSection =
+    document.getElementById(
+        "thankYouSection"
+    );
+
+
+const sidebarButtons =
+    document.querySelectorAll(
+        ".sidebar-button"
+    );
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function showSection(
+    sectionName
+) {
+
+
+    Object.values(
+        sections
+    ).forEach(
+        section => {
+
+            if (section) {
+
+                section.classList.remove(
+                    "active-section"
+                );
+
+            }
+
+        }
+    );
+
+
+    if (thankYouSection) {
+
+        thankYouSection.style.display =
+            "none";
+
+    }
+
+
+    if (
+        sections[sectionName]
+    ) {
+
+        sections[sectionName]
+            .classList.add(
+                "active-section"
+            );
+
+    }
+
+
+    sidebarButtons.forEach(
+        button => {
+
+            button.classList.remove(
+                "active"
+            );
+
+
+            if (
+                button.dataset.section ===
+                sectionName
+            ) {
+
+                button.classList.add(
+                    "active"
+                );
+
+            }
+
+        }
+    );
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =========================================
+   SIDEBAR BUTTONS
+========================================= */
+
+sidebarButtons.forEach(
+    button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                const section =
+                    button.dataset.section;
+
+
+                if (
+                    section === "reports"
+                ) {
+
+                    displayReports();
+
+                }
+
+
+                if (
+                    section === "matches"
+                ) {
+
+                    displayAllMatches();
+
+                }
+
+
+                if (
+                    section === "returned"
+                ) {
+
+                    displayFoundReturned();
+
+                }
+
+
+                if (
+                    section === "zones"
+                ) {
+
+                    updateZoneChart();
+
+                }
+
+
+                showSection(
+                    section
+                );
+
+            }
+        );
+
+    }
+);
+
+
+/* =========================================
+   HOME BUTTONS
+========================================= */
+
+document
+    .getElementById(
+        "openLostForm"
+    )
+    ?.addEventListener(
+        "click",
+        () => {
+
+            showSection(
+                "lost"
+            );
+
+        }
+    );
+
+
+document
+    .getElementById(
+        "openFoundForm"
+    )
+    ?.addEventListener(
+        "click",
+        () => {
+
+            showSection(
+                "found"
+            );
+
+        }
+    );
+
+
+document
+    .getElementById(
+        "viewAllReports"
+    )
+    ?.addEventListener(
+        "click",
+        () => {
+
+            displayReports();
+
+            showSection(
+                "reports"
+            );
+
+        }
+    );
+
+
+/* =========================================
+   CAMPUS ZONE CONNECTIONS
+========================================= */
+
+const campusGraph = {
+
+    library: [
+        "academic",
+        "canteen",
+        "hostel"
+    ],
+
+    canteen: [
+        "library",
+        "academic",
+        "auditorium"
+    ],
+
+    academic: [
+        "library",
+        "canteen",
+        "admin",
+        "parking"
+    ],
+
+    hostel: [
+        "library",
+        "auditorium"
+    ],
+
+    auditorium: [
+        "canteen",
+        "hostel",
+        "sports"
+    ],
+
+    parking: [
+        "academic",
+        "sports"
+    ],
+
+    sports: [
+        "parking",
+        "auditorium"
+    ],
+
+    admin: [
+        "academic"
+    ]
+
+};
+
+
+/* =========================================
+   LOCATION DISTANCE
+========================================= */
+
+function getZoneDistance(
+    start,
+    target
+) {
+
+
+    if (
+        start === target
+    ) {
+
+        return 0;
+
+    }
+
+
+    const queue = [
+
+        {
+            zone: start,
+
+            distance: 0
+
+        }
+
+    ];
+
+
+    const visited =
+        new Set([
+            start
+        ]);
+
+
+    while (
+        queue.length > 0
+    ) {
+
+
+        const current =
+            queue.shift();
+
+
+        const neighbours =
+            campusGraph[
+                current.zone
+            ] || [];
+
+
+        for (
+            const neighbour
+            of neighbours
+        ) {
+
+
+            if (
+                visited.has(
+                    neighbour
+                )
+            ) {
+
+                continue;
+
+            }
+
+
+            const distance =
+                current.distance + 1;
+
+
+            if (
+                neighbour === target
+            ) {
+
+                return distance;
+
+            }
+
+
+            visited.add(
+                neighbour
+            );
+
+
+            queue.push({
+
+                zone:
+                    neighbour,
+
+                distance:
+                    distance
+
+            });
+
+        }
+
+    }
+
+
+    return 999;
+
+}
+
+
+/* =========================================
+   LOCATION SCORE
+========================================= */
+
+function calculateLocationScore(
+    zone1,
+    zone2
+) {
+
+
+    const distance =
+        getZoneDistance(
+            zone1,
+            zone2
+        );
+
+
+    if (
+        distance === 0
+    ) {
+
+        return 25;
+
+    }
+
+
+    if (
+        distance === 1
+    ) {
+
+        return 20;
+
+    }
+
+
+    if (
+        distance === 2
+    ) {
+
+        return 12;
+
+    }
+
+
+    if (
+        distance === 3
+    ) {
+
+        return 6;
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* =========================================
+   DATE SCORE
+========================================= */
+
+function calculateDateScore(
+    date1,
+    date2
+) {
+
+
+    const first =
+        new Date(
+            date1
+        );
+
+
+    const second =
+        new Date(
+            date2
+        );
+
+
+    const difference =
+        Math.abs(
+            first - second
+        ) /
+        (
+            1000 *
+            60 *
+            60 *
+            24
+        );
+
+
+    if (
+        difference === 0
+    ) {
+
+        return 15;
+
+    }
+
+
+    if (
+        difference <= 1
+    ) {
+
+        return 13;
+
+    }
+
+
+    if (
+        difference <= 3
+    ) {
+
+        return 10;
+
+    }
+
+
+    if (
+        difference <= 7
+    ) {
+
+        return 6;
+
+    }
+
+
+    if (
+        difference <= 14
+    ) {
+
+        return 3;
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* =========================================
+   DESCRIPTION SCORE
+========================================= */
+
+function calculateDescriptionScore(
+    text1,
+    text2
+) {
+
+
+    if (
+        !text1 ||
+        !text2
+    ) {
+
+        return 0;
+
+    }
+
+
+    const words1 =
+        text1
+            .toLowerCase()
+            .replace(
+                /[^\w\s]/g,
+                ""
+            )
+            .split(
+                /\s+/
+            )
+            .filter(
+                word =>
+                    word.length > 2
+            );
+
+
+    const words2 =
+        text2
+            .toLowerCase()
+            .replace(
+                /[^\w\s]/g,
+                ""
+            )
+            .split(
+                /\s+/
+            )
+            .filter(
+                word =>
+                    word.length > 2
+            );
+
+
+    let common = 0;
+
+
+    words1.forEach(
+        word => {
+
+            if (
+                words2.includes(
+                    word
+                )
+            ) {
+
+                common++;
+
+            }
+
+        }
+    );
+
+
+    if (
+        words1.length === 0 ||
+        words2.length === 0
+    ) {
+
+        return 0;
+
+    }
+
+
+    const similarity =
+        common /
+        Math.max(
+            words1.length,
+            words2.length
+        );
+
+
+    return Math.min(
+        10,
+        Math.round(
+            similarity * 10
+        )
+    );
+
+}
+
+
+/* =========================================
+   MATCH SCORE
+========================================= */
+
+function calculateMatchScore(
+    item1,
+    item2
+) {
+
+
+    const category =
+        item1.category ===
+        item2.category
+            ? 30
+            : 0;
+
+
+    const color =
+        item1.color ===
+        item2.color
+            ? 20
+            : 0;
+
+
+    const location =
+        calculateLocationScore(
+            item1.zone,
+            item2.zone
+        );
+
+
+    const date =
+        calculateDateScore(
+            item1.date,
+            item2.date
+        );
+
+
+    const description =
+        calculateDescriptionScore(
+            item1.description,
+            item2.description
+        );
+
+
+    return {
+
+        total:
+            category +
+            color +
+            location +
+            date +
+            description,
+
+        category,
+
+        color,
+
+        location,
+
+        date,
+
+        description
+
+    };
+
+}
+
+
+/* =========================================
+   FIND MATCHES
+========================================= */
+
+function findMatches(
+    item
+) {
+
+
+    const items =
+        getItems();
+
+
+    const oppositeType =
+        item.type === "lost"
+            ? "found"
+            : "lost";
+
+
+    return items
+
+        .filter(
+            other =>
+                other.type ===
+                oppositeType
+        )
+
+        .map(
+            other => ({
+
+                item:
+                    other,
+
+                score:
+                    calculateMatchScore(
+                        item,
+                        other
+                    )
+
+            })
+        )
+
+        .filter(
+            result =>
+                result.score.total >=
+                30
+        )
+
+        .sort(
+            (a, b) =>
+                b.score.total -
+                a.score.total
+        );
+
+}
+
+
+/* =========================================
+   PHOTO READER
+========================================= */
+
+function readPhoto(
+    file
+) {
+
+
+    return new Promise(
+        resolve => {
+
+
+            if (!file) {
+
+                resolve("");
+
+                return;
+
+            }
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                () => {
+
+                    resolve(
+                        reader.result
+                    );
+
+                };
+
+
+            reader.onerror =
+                () => {
+
+                    resolve("");
+
+                };
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   CREATE REPORT
+========================================= */
+
+async function createReport(
+
+    type,
+
+    category,
+
+    color,
+
+    zone,
+
+    date,
+
+    description,
+
+    photoFile
+
+) {
+
+
+    const photo =
+        await readPhoto(
+            photoFile
+        );
+
+
+    const prefix =
+        type === "lost"
+            ? "LF"
+            : "FF";
+
+
+    const reportNumber =
+        Math.floor(
+            1000 +
+            Math.random() *
+            9000
+        );
+
+
+    const item = {
+
+        id:
+            Date.now(),
+
+        reportId:
+            `${prefix}-${reportNumber}`,
+
+        type,
+
+        category,
+
+        color,
+
+        zone,
+
+        date,
+
+        description,
+
+        photo,
+
+        reportedBy:
+            currentStudent,
+
+        status:
+            "open",
+
+        returnedAt:
+            null,
+
+        returnedBy:
+            null
+
+    };
+
+
+    const items =
+        getItems();
+
+
+    items.push(
+        item
+    );
+
+
+    saveItems(
+        items
+    );
+
+
+    return item;
+
+}
+
+
+/* =========================================
+   LOST ITEM FORM
+========================================= */
+
+document
+    .getElementById(
+        "lostItemForm"
+    )
+    ?.addEventListener(
+        "submit",
+        async event => {
+
+
+            event.preventDefault();
+
+
+            const item =
+                await createReport(
+
+                    "lost",
+
+                    document
+                        .getElementById(
+                            "lostCategory"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "lostColor"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "lostZone"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "lostDate"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "lostDescription"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "lostPhoto"
+                        ).files[0]
+
+                );
+
+
+            document
+                .getElementById(
+                    "lostItemForm"
+                )
+                .reset();
+
+
+            showThankYou(
+                item
+            );
+
+
+            updateEverything();
+
+        }
+    );
+
+
+/* =========================================
+   FOUND ITEM FORM
+========================================= */
+
+document
+    .getElementById(
+        "foundItemForm"
+    )
+    ?.addEventListener(
+        "submit",
+        async event => {
+
+
+            event.preventDefault();
+
+
+            const item =
+                await createReport(
+
+                    "found",
+
+                    document
+                        .getElementById(
+                            "foundCategory"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "foundColor"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "foundZone"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "foundDate"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "foundDescription"
+                        ).value,
+
+                    document
+                        .getElementById(
+                            "foundPhoto"
+                        ).files[0]
+
+                );
+
+
+            document
+                .getElementById(
+                    "foundItemForm"
+                )
+                .reset();
+
+
+            showThankYou(
+                item
+            );
+
+
+            updateEverything();
+
+        }
+    );
+
+
+/* =========================================
+   THANK YOU PAGE
+========================================= */
+
+function showThankYou(
+    item
+) {
+
+
+    Object.values(
+        sections
+    )
+    .forEach(
+        section => {
+
+            if (section) {
+
+                section.classList.remove(
+                    "active-section"
+                );
+
+            }
+
+        }
+    );
+
+
+    if (
+        thankYouSection
+    ) {
+
+        thankYouSection.style.display =
+            "block";
+
+    }
+
+
+    const reportId =
+        document.getElementById(
+            "generatedReportId"
+        );
+
+
+    if (reportId) {
+
+        reportId.textContent =
+            item.reportId;
+
+    }
+
+
+    const title =
+        document.getElementById(
+            "thankYouTitle"
+        );
+
+
+    const message =
+        document.getElementById(
+            "thankYouMessage"
+        );
+
+
+    if (
+        item.type === "lost"
+    ) {
+
+
+        if (title) {
+
+            title.textContent =
+                "Thank You for Reporting!";
+
+        }
+
+
+        if (message) {
+
+            message.textContent =
+                "Your lost-item report has been successfully registered.";
+
+        }
+
+    }
+
+    else {
+
+
+        if (title) {
+
+            title.textContent =
+                "Thank You for Helping!";
+
+        }
+
+
+        if (message) {
+
+            message.textContent =
+                "Your found-item report has been successfully registered.";
+
+        }
+
+    }
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =========================================
+   BACK TO DASHBOARD
+========================================= */
+
+document
+    .getElementById(
+        "backToDashboard"
+    )
+    ?.addEventListener(
+        "click",
+        () => {
+
+
+            if (
+                thankYouSection
+            ) {
+
+                thankYouSection.style.display =
+                    "none";
+
+            }
+
+
+            showSection(
+                "home"
+            );
+
+        }
+    );
+
+
+/* =========================================
+   STATUS BADGE
+========================================= */
+
+function getStatusBadge(
+    status
+) {
+
+
+    if (
+        status === "returned"
+    ) {
+
+        return `
+
+            <span
+                class="status-badge status-returned"
+            >
+                🔵 RETURNED
+            </span>
+
+        `;
+
+    }
+
+
+    if (
+        status === "matched"
+    ) {
+
+        return `
+
+            <span
+                class="status-badge status-matched"
+            >
+                🟡 MATCHED
+            </span>
+
+        `;
+
+    }
+
+
+    return `
+
+        <span
+            class="status-badge status-open"
+        >
+            🔴 OPEN
+        </span>
+
+    `;
+
+}
+
+
+/* =========================================
+   MY REPORTS
+========================================= */
+
+function displayReports() {
+
+
+    const container =
+        document.getElementById(
+            "reports"
+        );
+
+
+    if (!container) {
+
+        return;
+
+    }
+
+
+    const items =
+        getItems();
+
+
+    const myReports =
+        items.filter(
+            item =>
+                item.reportedBy ===
+                currentStudent
+        );
+
+
+    const search =
+        (
+            document
+                .getElementById(
+                    "reportSearch"
+                )
+                ?.value ||
+            ""
+        )
+        .toLowerCase()
+        .trim();
+
+
+    const typeFilter =
+        document
+            .getElementById(
+                "reportTypeFilter"
+            )
+            ?.value ||
+        "all";
+
+
+    const categoryFilter =
+        document
+            .getElementById(
+                "reportCategoryFilter"
+            )
+            ?.value ||
+        "all";
+
+
+    const statusFilter =
+        document
+            .getElementById(
+                "reportStatusFilter"
+            )
+            ?.value ||
+        "all";
+
+
+    const filteredReports =
+        myReports.filter(
+            item => {
+
+
+                const searchableText = `
+
+                    ${item.category}
+
+                    ${item.color}
+
+                    ${item.zone}
+
+                    ${item.description}
+
+                    ${item.reportId}
+
+                `
+                    .toLowerCase();
+
+
+                const matchesSearch =
+                    searchableText.includes(
+                        search
+                    );
+
+
+                const matchesType =
+                    typeFilter === "all" ||
+                    item.type ===
+                    typeFilter;
+
+
+                const matchesCategory =
+                    categoryFilter ===
+                    "all" ||
+                    item.category ===
+                    categoryFilter;
+
+
+                const matchesStatus =
+                    statusFilter ===
+                    "all" ||
+                    item.status ===
+                    statusFilter;
+
+
+                return (
+
+                    matchesSearch &&
+
+                    matchesType &&
+
+                    matchesCategory &&
+
+                    matchesStatus
+
+                );
+
+            }
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    if (
+        filteredReports.length ===
+        0
+    ) {
+
+
+        container.innerHTML = `
+
+            <p class="empty-message">
+
+                ${
+                    myReports.length === 0
+                        ? "You have not submitted any reports yet."
+                        : "No reports match your search or filters."
+                }
+
+            </p>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    filteredReports
+        .slice()
+        .reverse()
+        .forEach(
+            item => {
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "report-card";
+
+
+                const photoHTML =
+                    item.photo
+                        ? `
+
+                            <img
+                                src="${item.photo}"
+                                class="report-photo"
+                                alt="Reported item"
+                            >
+
+                        `
+                        : "";
+
+
+                card.innerHTML = `
+
+                    <div
+                        class="report-card-top"
+                    >
+
+                        <span
+                            class="report-tag ${item.type}"
+                        >
+
+                            ${
+                                item.type ===
+                                "lost"
+                                    ? "🔴 LOST"
+                                    : "🟢 FOUND"
+                            }
+
+                        </span>
+
+
+                        ${getStatusBadge(
+                            item.status
+                        )}
+
+                    </div>
+
+
+                    <h3>
+                        ${item.category}
+                    </h3>
+
+
+                    <div
+                        class="report-card-details"
+                    >
+
+                        <strong>
+                            Report ID:
+                        </strong>
+
+                        ${item.reportId}
+
+                        <br>
+
+                        <strong>
+                            Color:
+                        </strong>
+
+                        ${item.color}
+
+                        <br>
+
+                        <strong>
+                            Zone:
+                        </strong>
+
+                        ${item.zone}
+
+                        <br>
+
+                        <strong>
+                            Date:
+                        </strong>
+
+                        ${item.date}
+
+                        <br>
+
+                        <strong>
+                            Description:
+                        </strong>
+
+                        ${item.description}
+
+                    </div>
+
+
+                    ${photoHTML}
+
+                `;
+
+
+                container.appendChild(
+                    card
+                );
+
+            }
+        );
+
+}
+
+
+/* =========================================
+   REPORT FILTER EVENTS
+========================================= */
+
+document
+    .getElementById(
+        "reportSearch"
+    )
+    ?.addEventListener(
+        "input",
+        displayReports
+    );
+
+
+document
+    .getElementById(
+        "reportTypeFilter"
+    )
+    ?.addEventListener(
+        "change",
+        displayReports
+    );
+
+
+document
+    .getElementById(
+        "reportCategoryFilter"
+    )
+    ?.addEventListener(
+        "change",
+        displayReports
+    );
+
+
+document
+    .getElementById(
+        "reportStatusFilter"
+    )
+    ?.addEventListener(
+        "change",
+        displayReports
+    );
+
+
+/* =========================================
+   RECENT REPORTS
+========================================= */
+
+function displayRecentReports() {
+
+
+    const container =
+        document.getElementById(
+            "recentReports"
+        );
+
+
+    if (!container) {
+
+        return;
+
+    }
+
+
+    const items =
+        getItems()
+            .slice()
+            .sort(
+                (a, b) =>
+                    b.id - a.id
+            )
+            .slice(
+                0,
+                5
+            );
+
+
+    container.innerHTML =
+        "";
+
+
+    if (
+        items.length === 0
+    ) {
+
+
+        container.innerHTML = `
+
+            <p class="empty-message">
+                No recent reports yet.
+            </p>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    items.forEach(
+        item => {
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "recent-report-card";
+
+
+            const icon =
+                item.type === "lost"
+                    ? "🔴"
+                    : "🟢";
+
+
+            const typeText =
+                item.type === "lost"
+                    ? "LOST"
+                    : "FOUND";
+
+
+            card.innerHTML = `
+
+                <div
+                    class="recent-report-icon ${item.type}"
+                >
+                    ${icon}
+                </div>
+
+
+                <div
+                    class="recent-report-info"
+                >
+
+                    <h3>
+                        ${item.category}
+                    </h3>
+
+
+                    <p>
+
+                        ${typeText}
+
+                        •
+                        ${item.zone}
+
+                        •
+                        ${item.date}
+
+                        <br>
+
+                        Report ID:
+                        ${item.reportId}
+
+                    </p>
+
+                </div>
+
+
+                ${getStatusBadge(
+                    item.status
+                )}
+
+            `;
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   POSSIBLE MATCHES
+========================================= */
+
+function displayAllMatches() {
+
+
+    const container =
+        document.getElementById(
+            "matches"
+        );
+
+
+    if (!container) {
+
+        return;
+
+    }
+
+
+    const items =
+        getItems();
+
+
+    container.innerHTML =
+        "";
+
+
+    let totalMatches =
+        0;
+
+
+    items.forEach(
+        lostItem => {
+
+
+            if (
+                lostItem.type !==
+                "lost"
+            ) {
+
+                return;
+
+            }
+
+
+            const matches =
+                findMatches(
+                    lostItem
+                );
+
+
+            matches.forEach(
+                result => {
+
+
+                    totalMatches++;
+
+
+                    container.appendChild(
+
+                        createMatchCard(
+
+                            lostItem,
+
+                            result
+
+                        )
+
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+    if (
+        totalMatches === 0
+    ) {
+
+
+        container.innerHTML = `
+
+            <p class="empty-message">
+
+                No possible matches found yet.
+
+                <br><br>
+
+                When Lost and Found reports
+                have similar details, they
+                will appear here.
+
+            </p>
+
+        `;
+
+    }
+
+}
+
+
+/* =========================================
+   MATCH CARD
+========================================= */
+
+function createMatchCard(
+    lostItem,
+    result
+) {
+
+
+    const foundItem =
+        result.item;
+
+
+    const score =
+        result.score;
+
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "match-card";
+
+
+    card.innerHTML = `
+
+        <div
+            class="match-header"
+        >
+
+            <strong>
+                🎯 Possible Match
+            </strong>
+
+            <span
+                class="match-score"
+            >
+                ${score.total}%
+            </span>
+
+        </div>
+
+
+        <h3>
+            ${lostItem.category}
+        </h3>
+
+
+        <div
+            class="match-details"
+        >
+
+            🔴 Lost:
+            ${lostItem.zone}
+            •
+            ${lostItem.date}
+
+            <br>
+
+            🟢 Found:
+            ${foundItem.zone}
+            •
+            ${foundItem.date}
+
+        </div>
+
+
+        <div
+            class="match-bar"
+        >
+
+            <div
+                class="match-bar-fill"
+                style="width:${score.total}%"
+            ></div>
+
+        </div>
+
+
+        <div
+            class="score-breakdown"
+        >
+
+            Category:
+            ${score.category}/30
+
+            <br>
+
+            Color:
+            ${score.color}/20
+
+            <br>
+
+            Location:
+            ${score.location}/25
+
+            <br>
+
+            Date:
+            ${score.date}/15
+
+            <br>
+
+            Description:
+            ${score.description}/10
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+/* =========================================
+   FOUND & RETURNED
+========================================= */
+
+function displayFoundReturned() {
+
+
+    const container =
+        document.getElementById(
+            "foundReturnedList"
+        );
+
+
+    if (!container) {
+
+        return;
+
+    }
+
+
+    const items =
+        getItems();
+
+
+    const foundItems =
+        items.filter(
+            item =>
+                item.type ===
+                "found"
+        );
+
+
+    const totalFound =
+        foundItems.length;
+
+
+    const returnedItems =
+        foundItems.filter(
+            item =>
+                item.status ===
+                "returned"
+        );
+
+
+    const totalReturned =
+        returnedItems.length;
+
+
+    const awaitingReturn =
+        totalFound -
+        totalReturned;
+
+
+    const returnRate =
+        totalFound > 0
+            ? Math.round(
+                (
+                    totalReturned /
+                    totalFound
+                ) * 100
+            )
+            : 0;
+
+
+    const totalFoundElement =
+        document.getElementById(
+            "totalFoundItems"
+        );
+
+
+    const totalReturnedElement =
+        document.getElementById(
+            "totalReturnedItems"
+        );
+
+
+    const awaitingElement =
+        document.getElementById(
+            "awaitingReturnItems"
+        );
+
+
+    const returnRateElement =
+        document.getElementById(
+            "returnRate"
+        );
+
+
+    if (
+        totalFoundElement
+    ) {
+
+        totalFoundElement.textContent =
+            totalFound;
+
+    }
+
+
+    if (
+        totalReturnedElement
+    ) {
+
+        totalReturnedElement.textContent =
+            totalReturned;
+
+    }
+
+
+    if (
+        awaitingElement
+    ) {
+
+        awaitingElement.textContent =
+            awaitingReturn;
+
+    }
+
+
+    if (
+        returnRateElement
+    ) {
+
+        returnRateElement.textContent =
+            `${returnRate}%`;
+
+    }
+
+
+    const progressBar =
+        document.getElementById(
+            "returnProgressBar"
+        );
+
+
+    const progressValue =
+        document.getElementById(
+            "returnProgressValue"
+        );
+
+
+    if (
+        progressBar
+    ) {
+
+        progressBar.style.width =
+            `${returnRate}%`;
+
+    }
+
+
+    if (
+        progressValue
+    ) {
+
+        progressValue.textContent =
+            `${returnRate}%`;
+
+    }
+
+
+    container.innerHTML =
+        "";
+
+
+    if (
+        foundItems.length ===
+        0
+    ) {
+
+
+        container.innerHTML = `
+
+            <p class="empty-message">
+
+                No found items have been
+                registered yet.
+
+            </p>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    foundItems
+        .slice()
+        .reverse()
+        .forEach(
+            item => {
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "return-item-card";
+
+
+                if (
+                    item.status ===
+                    "returned"
+                ) {
+
+                    card.classList.add(
+                        "returned"
+                    );
+
+                }
+
+
+                const photoHTML =
+                    item.photo
+                        ? `
+
+                            <img
+                                src="${item.photo}"
+                                class="report-photo"
+                                alt="Found item"
+                            >
+
+                        `
+                        : "";
+
+
+                let actionHTML =
+                    "";
+
+
+                if (
+                    item.status ===
+                    "returned"
+                ) {
+
+
+                    actionHTML = `
+
+                        <div
+                            class="returned-message"
+                        >
+
+                            ✅ This item has
+                            been marked as
+                            returned.
+
+                            ${
+                                item.returnedAt
+                                    ? `<br>Returned on:
+                                       ${item.returnedAt}`
+                                    : ""
+                            }
+
+                        </div>
+
+                    `;
+
+                }
+
+                else {
+
+
+                    actionHTML = `
+
+                        <button
+                            class="mark-returned-button"
+                            data-id="${item.id}"
+                        >
+
+                            ✅ MARK AS RETURNED
+
+                        </button>
+
+                    `;
+
+                }
+
+
+                card.innerHTML = `
+
+                    <div
+                        class="return-item-header"
+                    >
+
+                        <h3>
+                            ${item.category}
+                        </h3>
+
+
+                        ${getStatusBadge(
+                            item.status
+                        )}
+
+                    </div>
+
+
+                    <div
+                        class="return-item-details"
+                    >
+
+                        <strong>
+                            Report ID:
+                        </strong>
+
+                        ${item.reportId}
+
+                        <br>
+
+
+                        <strong>
+                            Color:
+                        </strong>
+
+                        ${item.color}
+
+                        <br>
+
+
+                        <strong>
+                            Found At:
+                        </strong>
+
+                        ${item.zone}
+
+                        <br>
+
+
+                        <strong>
+                            Date Found:
+                        </strong>
+
+                        ${item.date}
+
+                        <br>
+
+
+                        <strong>
+                            Reported By:
+                        </strong>
+
+                        ${item.reportedBy}
+
+                        <br>
+
+
+                        <strong>
+                            Description:
+                        </strong>
+
+                        ${item.description}
+
+                    </div>
+
+
+                    ${photoHTML}
+
+
+                    ${actionHTML}
+
+                `;
+
+
+                container.appendChild(
+                    card
+                );
+
+            }
+        );
+
+
+    const returnButtons =
+        container.querySelectorAll(
+            ".mark-returned-button"
+        );
+
+
+    returnButtons.forEach(
+        button => {
+
+
+            button.addEventListener(
+                "click",
+                () => {
+
+
+                    markItemReturned(
+                        Number(
+                            button.dataset.id
+                        )
+                    );
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   MARK AS RETURNED
+========================================= */
+
+function markItemReturned(
+    itemId
+) {
+
+
+    const confirmed =
+        confirm(
+            "Are you sure this item has been returned to its owner?"
+        );
+
+
+    if (
+        !confirmed
+    ) {
+
+        return;
+
+    }
+
+
+    const items =
+        getItems();
+
+
+    const item =
+        items.find(
+            currentItem =>
+                currentItem.id ===
+                itemId
+        );
+
+
+    if (!item) {
+
+        alert(
+            "Item could not be found."
+        );
+
+        return;
+
+    }
+
+
+    item.status =
+        "returned";
+
+
+    item.returnedAt =
+        new Date()
+            .toLocaleDateString();
+
+
+    item.returnedBy =
+        currentStudent;
+
+
+    saveItems(
+        items
+    );
+
+
+    displayFoundReturned();
+
+    updateStatistics();
+
+    displayRecentReports();
+
+    displayReports();
+
+
+    alert(
+        "🎉 Item marked as returned successfully!"
+    );
+
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+function updateStatistics() {
+
+
+    const items =
+        getItems();
+
+
+    const lost =
+        items.filter(
+            item =>
+                item.type ===
+                "lost" &&
+                item.status !==
+                "returned"
+        ).length;
+
+
+    const found =
+        items.filter(
+            item =>
+                item.type ===
+                "found" &&
+                item.status !==
+                "returned"
+        ).length;
+
+
+    let possibleMatches =
+        0;
+
+
+    items.forEach(
+        item => {
+
+
+            if (
+                findMatches(
+                    item
+                ).length > 0
+            ) {
+
+                possibleMatches++;
+
+            }
+
+        }
+    );
+
+
+    const returned =
+        items.filter(
+            item =>
+                item.status ===
+                "returned"
+        ).length;
+
+
+    const lostCount =
+        document.getElementById(
+            "lostCount"
+        );
+
+
+    const foundCount =
+        document.getElementById(
+            "foundCount"
+        );
+
+
+    const matchCount =
+        document.getElementById(
+            "matchCount"
+        );
+
+
+    const returnedCount =
+        document.getElementById(
+            "returnedCount"
+        );
+
+
+    if (
+        lostCount
+    ) {
+
+        lostCount.textContent =
+            lost;
+
+    }
+
+
+    if (
+        foundCount
+    ) {
+
+        foundCount.textContent =
+            found;
+
+    }
+
+
+    if (
+        matchCount
+    ) {
+
+        matchCount.textContent =
+            possibleMatches;
+
+    }
+
+
+    if (
+        returnedCount
+    ) {
+
+        returnedCount.textContent =
+            returned;
+
+    }
+
+
+    updateStatusGraph(
+
+        lost,
+
+        found,
+
+        possibleMatches,
+
+        returned
+
+    );
+
+}
+
+
+/* =========================================
+   STATUS GRAPH
+========================================= */
+
+function updateStatusGraph(
+
+    lost,
+
+    found,
+
+    matches,
+
+    returned
+
+) {
+
+
+    const maximum =
+        Math.max(
+
+            lost,
+
+            found,
+
+            matches,
+
+            returned,
+
+            1
+
+        );
+
+
+    const lostBar =
+        document.getElementById(
+            "lostBar"
+        );
+
+
+    const foundBar =
+        document.getElementById(
+            "foundBar"
+        );
+
+
+    const matchBar =
+        document.getElementById(
+            "matchBar"
+        );
+
+
+    const returnedBar =
+        document.getElementById(
+            "returnedBar"
+        );
+
+
+    if (
+        lostBar
+    ) {
+
+        lostBar.style.width =
+            `${lost / maximum * 100}%`;
+
+    }
+
+
+    if (
+        foundBar
+    ) {
+
+        foundBar.style.width =
+            `${found / maximum * 100}%`;
+
+    }
+
+
+    if (
+        matchBar
+    ) {
+
+        matchBar.style.width =
+            `${matches / maximum * 100}%`;
+
+    }
+
+
+    if (
+        returnedBar
+    ) {
+
+        returnedBar.style.width =
+            `${returned / maximum * 100}%`;
+
+    }
+
+
+    const lostValue =
+        document.getElementById(
+            "lostChartValue"
+        );
+
+
+    const foundValue =
+        document.getElementById(
+            "foundChartValue"
+        );
+
+
+    const matchValue =
+        document.getElementById(
+            "matchChartValue"
+        );
+
+
+    const returnedValue =
+        document.getElementById(
+            "returnedChartValue"
+        );
+
+
+    if (
+        lostValue
+    ) {
+
+        lostValue.textContent =
+            lost;
+
+    }
+
+
+    if (
+        foundValue
+    ) {
+
+        foundValue.textContent =
+            found;
+
+    }
+
+
+    if (
+        matchValue
+    ) {
+
+        matchValue.textContent =
+            matches;
+
+    }
+
+
+    if (
+        returnedValue
+    ) {
+
+        returnedValue.textContent =
+            returned;
+
+    }
+
+}
+
+
+/* =========================================
+   ZONE ANALYSIS
+========================================= */
+
+function updateZoneChart() {
+
+
+    const container =
+        document.getElementById(
+            "zoneChart"
+        );
+
+
+    if (!container) {
+
+        return;
+
+    }
+
+
+    const items =
+        getItems();
+
+
+    const zones = {
+
+        library: 0,
+
+        canteen: 0,
+
+        academic: 0,
+
+        hostel: 0,
+
+        auditorium: 0,
+
+        parking: 0,
+
+        sports: 0,
+
+        admin: 0
+
+    };
+
+
+    const names = {
+
+        library:
+            "Library",
+
+        canteen:
+            "Cafeteria",
+
+        academic:
+            "Academic Block",
+
+        hostel:
+            "Hostel",
+
+        auditorium:
+            "Auditorium",
+
+        parking:
+            "Parking",
+
+        sports:
+            "Sports Complex",
+
+        admin:
+            "Administration"
+
+    };
+
+
+    items.forEach(
+        item => {
+
+
+            if (
+                zones.hasOwnProperty(
+                    item.zone
+                )
+            ) {
+
+                zones[
+                    item.zone
+                ]++;
+
+            }
+
+        }
+    );
+
+
+    const maximum =
+        Math.max(
+            ...Object.values(
+                zones
+            ),
+            1
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    Object.keys(
+        zones
+    )
+    .forEach(
+        zone => {
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "zone-row";
+
+
+            const percentage =
+                zones[zone] /
+                maximum *
+                100;
+
+
+            row.innerHTML = `
+
+                <div class="zone-name">
+                    ${names[zone]}
+                </div>
+
+
+                <div class="zone-track">
+
+                    <div
+                        class="zone-bar"
+                        style="width:${percentage}%"
+                    ></div>
+
+                </div>
+
+
+                <div class="zone-value">
+                    ${zones[zone]}
+                </div>
+
+            `;
+
+
+            container.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   CLEAR MY REPORTS
+========================================= */
+
+document
+    .getElementById(
+        "clearReports"
+    )
+    ?.addEventListener(
+        "click",
+        () => {
+
+
+            const confirmed =
+                confirm(
+                    "Are you sure you want to clear all your reports?"
+                );
+
+
+            if (
+                !confirmed
+            ) {
+
+                return;
+
+            }
+
+
+            const items =
+                getItems();
+
+
+            const remainingItems =
+                items.filter(
+                    item =>
+                        item.reportedBy !==
+                        currentStudent
+                );
+
+
+            saveItems(
+                remainingItems
+            );
+
+
+            updateEverything();
+
+
+            alert(
+                "Your reports have been cleared."
+            );
+
+        }
+    );
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+function logout() {
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    ?.addEventListener(
+        "click",
+        logout
+    );
+
+
+document
+    .getElementById(
+        "sidebarLogout"
+    )
+    ?.addEventListener(
+        "click",
+        logout
+    );
+
+
+/* =========================================
+   DEMO DATA
+   FOUND & RETURNED
+========================================= */
+
+function addDemoFoundReturnedData() {
+
+
+    const demoAlreadyAdded =
+        localStorage.getItem(
+            "chitkaraDemoDataAdded"
+        );
+
+
+    /*
+       Don't add the demo data again.
+       This prevents duplicate records
+       every time the page is refreshed.
+    */
+
+    if (
+        demoAlreadyAdded ===
+        "true"
+    ) {
+
+        return;
+
+    }
+
+
+    /*
+       Get existing real reports.
+
+       IMPORTANT:
+       We keep your existing data.
+    */
+
+    const items =
+        getItems();
+
+
+    const demoItems = [
+
+        /* =========================
+           RETURNED ITEM 1
+        ========================= */
+
+        {
+
+            id: 900001,
+
+            reportId:
+                "DEMO-F001",
+
+            type:
+                "found",
+
+            category:
+                "Wallet",
+
+            color:
+                "Black",
+
+            zone:
+                "library",
+
+            date:
+                "2026-06-05",
+
+            description:
+                "Black leather wallet found near the library entrance.",
+
+            photo:
+                "",
+
+            reportedBy:
+                "demo@chitkara.edu.in",
+
+            status:
+                "returned",
+
+            returnedAt:
+                "2026-06-07",
+
+            returnedBy:
+                "admin@chitkara.edu.in"
+
+        },
+
+
+        /* =========================
+           RETURNED ITEM 2
+        ========================= */
+
+        {
+
+            id: 900002,
+
+            reportId:
+                "DEMO-F002",
+
+            type:
+                "found",
+
+            category:
+                "Laptop",
+
+            color:
+                "Silver",
+
+            zone:
+                "academic",
+
+            date:
+                "2026-06-06",
+
+            description:
+                "Silver laptop found in Academic Block.",
+
+            photo:
+                "",
+
+            reportedBy:
+                "demo@chitkara.edu.in",
+
+            status:
+                "returned",
+
+            returnedAt:
+                "2026-06-08",
+
+            returnedBy:
+                "admin@chitkara.edu.in"
+
+        },
+
+
+        /* =========================
+           RETURNED ITEM 3
+        ========================= */
+
+        {
+
+            id: 900003,
+
+            reportId:
+                "DEMO-F003",
+
+            type:
+                "found",
+
+            category:
+                "ID Card",
+
+            color:
+                "White",
+
+            zone:
+                "canteen",
+
+            date:
+                "2026-06-07",
+
+            description:
+                "Student ID card found near the cafeteria.",
+
+            photo:
+                "",
+
+            reportedBy:
+                "demo@chitkara.edu.in",
+
+            status:
+                "returned",
+
+            returnedAt:
+                "2026-06-09",
+
+            returnedBy:
+                "admin@chitkara.edu.in"
+
+        },
+
+
+        /* =========================
+           OPEN ITEM 1
+        ========================= */
+
+        {
+
+            id: 900004,
+
+            reportId:
+                "DEMO-F004",
+
+            type:
+                "found",
+
+            category:
+                "Water Bottle",
+
+            color:
+                "Blue",
+
+            zone:
+                "sports",
+
+            date:
+                "2026-06-08",
+
+            description:
+                "Blue water bottle found near sports complex.",
+
+            photo:
+                "",
+
+            reportedBy:
+                "demo@chitkara.edu.in",
+
+            status:
+                "open",
+
+            returnedAt:
+                null,
+
+            returnedBy:
+                null
+
+        },
+
+
+        /* =========================
+           OPEN ITEM 2
+        ========================= */
+
+        {
+
+            id: 900005,
+
+            reportId:
+                "DEMO-F005",
+
+            type:
+                "found",
+
+            category:
+                "Earphones",
+
+            color:
+                "Black",
+
+            zone:
+                "hostel",
+
+            date:
+                "2026-06-09",
+
+            description:
+                "Black wireless earphones found in hostel area.",
+
+            photo:
+                "",
+
+            reportedBy:
+                "demo@chitkara.edu.in",
+
+            status:
+                "open",
+
+            returnedAt:
+                null,
+
+            returnedBy:
+                null
+
+        }
+
+    ];
+
+
+    /*
+       Add the demo records
+       without deleting your
+       existing records.
+    */
+
+    saveItems([
+
+        ...items,
+
+        ...demoItems
+
+    ]);
+
+
+    /*
+       Remember that demo data
+       has already been added.
+    */
+
+    localStorage.setItem(
+
+        "chitkaraDemoDataAdded",
+
+        "true"
+
+    );
+
+}
+
+
+/* =========================================
+   UPDATE EVERYTHING
+========================================= */
+
+function updateEverything() {
+
+
+    updateStatistics();
+
+    updateZoneChart();
+
+    displayReports();
+
+    displayRecentReports();
+
+    displayFoundReturned();
+
+}
+
+
+/* =========================================
+   INITIAL LOAD
+========================================= */
+
+
+/*
+   Add sample Found & Returned
+   data only once.
+*/
+
+addDemoFoundReturnedData();
+
+
+/*
+   Update the dashboard
+   after adding the data.
+*/
+
+updateEverything();
+
+
+/*
+   Start on Home page.
+*/
+
+showSection(
+    "home"
+);
+</script>
+
+</body>
+
+</html>
