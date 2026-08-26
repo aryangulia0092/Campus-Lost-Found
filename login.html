@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Chitkara University - Student Portal
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body class="login-page">
+
+
+    <!-- =====================================
+         LOGIN CARD
+         ===================================== -->
+
+    <div class="login-container">
+
+
+        <!-- =================================
+             CHITKARA LOGO
+             ================================= -->
+
+        <div class="university-header">
+
+            <img
+                src="chitkara-logo.png"
+                class="chitkara-logo"
+                alt="Chitkara University"
+            >
+
+        </div>
+
+
+
+        <!-- =================================
+             LOGIN CONTENT
+             ================================= -->
+
+        <div class="login-content">
+
+
+            <p class="portal-title">
+                STUDENT PORTAL
+            </p>
+
+
+            <h1>
+                Campus Lost &amp; Found
+            </h1>
+
+
+            <p class="subtitle">
+                Sign in with your Chitkara University student account.
+            </p>
+
+
+
+            <!-- =================================
+                 LOGIN FORM
+                 ================================= -->
+
+            <form id="loginForm">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        University Email
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="name@chitkara.edu.in"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- ERROR -->
+
+                <p
+                    id="errorMessage"
+                    class="error-message"
+                ></p>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    LOGIN
+                </button>
+
+
+            </form>
+
+
+
+            <!-- =================================
+                 SECURITY MESSAGE
+                 ================================= -->
+
+            <div class="security-message">
+
+                🔒 Only Chitkara University student
+                accounts are allowed.
+
+                <br>
+
+                <strong>
+                    @chitkara.edu.in
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+         ===================================== -->
+
+    <script>
+/* =========================================
+   CHITKARA UNIVERSITY LOGIN
+========================================= */
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const emailInput =
+    document.getElementById("email");
+
+const passwordInput =
+    document.getElementById("password");
+
+const errorMessage =
+    document.getElementById("errorMessage");
+
+
+loginForm.addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+
+        const email =
+            emailInput.value.trim();
+
+        const password =
+            passwordInput.value;
+
+
+        /* =================================
+           CHECK EMAIL
+        ================================= */
+
+        if (!email.endsWith("@chitkara.edu.in")) {
+
+            errorMessage.textContent =
+                "Please use your Chitkara University email address.";
+
+            return;
+
+        }
+
+
+        /* =================================
+           CHECK PASSWORD
+        ================================= */
+
+        if (password.length === 0) {
+
+            errorMessage.textContent =
+                "Please enter your password.";
+
+            return;
+
+        }
+
+
+        /* =================================
+           SAVE STUDENT EMAIL
+        ================================= */
+
+        localStorage.setItem(
+            "studentEmail",
+            email
+        );
+
+
+        /* =================================
+           OPEN DASHBOARD
+        ================================= */
+
+        window.location.href =
+            "dashboard.html";
+
+    }
+);
+</script>
+
+</body>
+
+</html>
